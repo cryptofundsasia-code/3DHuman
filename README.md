@@ -8,7 +8,7 @@ Trong [Settings → Pages](https://github.com/cryptofundsasia-code/3DHuman/setti
 
 ### Chạy bản web
 
-Từ thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1 --directory docs` và mở [trang tạo hình](http://127.0.0.1:8000/). Dùng trình duyệt hỗ trợ WebGL và kết nối Internet để tải Three.js, dữ liệu GNM từ Google và MediaPipe Tasks Vision. Trang có thể phục vụ tĩnh từ thư mục `docs`.
+Từ thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1 --directory docs` và mở [trang tạo hình](http://127.0.0.1:8000/). Dùng trình duyệt hiện đại có kết nối Internet để tải Three.js, dữ liệu GNM từ Google và MediaPipe Tasks Vision. Trình xem tự chuyển sang Canvas nếu thiếu WebGL. Trang có thể phục vụ tĩnh từ thư mục `docs`.
 
 1. Chọn **Đầu** và tải một ảnh chân dung có sự đồng ý của người trong ảnh. Nhấn **Dựng từ ảnh**. Bản web xử lý tại máy, dùng khoảng cách giữa các mốc MediaPipe để biến dạng đầu GNM trung bình. Kết quả gần đúng, không khôi phục tóc, chi tiết phía sau hay số đo thực. Biểu cảm trong giao diện là các biến dạng hình học do ứng dụng bổ sung.
 2. Hoặc dùng **Toàn thân** để chỉnh các khớp và chiều dài xương trên GNM Body Preview. Chế độ này chưa ghép đầu từ ảnh vào cơ thể. Các thay đổi được đặt lại khi chuyển chế độ.

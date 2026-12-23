@@ -58,10 +58,88 @@ camera.position.z = 5
 let renderer
 try {
   renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
-} catch (e) {
-  $('loading').textContent =
-    'Cần bật WebGL hoặc tăng tốc đồ họa để xem mô hình.'
-  throw e
+} catch {
+  renderer = canvasRenderer()
+}
+
+// CPU fallback for browsers without WebGL. Rasterize the same indexed
+// triangles used by the OBJ exporter, with an orthographic depth buffer.
+function canvasRenderer() {
+  const canvas = document.createElement('canvas'),
+    ctx = canvas.getContext('2d')
+  let frame, depth
+  function setSize(w, h) {
+    const ratio = Math.min(1, 960 / Math.max(w, h))
+    w = Math.max(1, Math.round(w * ratio))
+    h = Math.max(1, Math.round(h * ratio))
+    if (frame && canvas.width === w && canvas.height === h) return
+    canvas.width = w
+    canvas.height = h
+    frame = ctx.createImageData(w, h)
+    depth = new Float32Array(w * h)
+  }
+  function render(scene, camera) {
+    const g = mesh.geometry
+    if (!g.index) return
+    const w = canvas.width,
+      h = canvas.height,
+      scale = h / (2 * camera.top)
+    const rgb = material.color.clone().convertLinearToSRGB()
+    const pos = g.attributes.position,
+      normal = g.attributes.normal,
+      index = g.index.array
+    const screen = new Float32Array(pos.count * 4)
+    const vec = new T.Vector3()
+    for (let i = 0; i < pos.count; i++) {
+      vec.fromBufferAttribute(pos, i).applyQuaternion(mesh.quaternion)
+      screen[4 * i] = w / 2 + vec.x * scale
+      screen[4 * i + 1] = h / 2 - vec.y * scale
+      screen[4 * i + 2] = vec.z
+      vec.fromBufferAttribute(normal, i).applyQuaternion(mesh.quaternion)
+      const key = Math.max(0, -0.48 * vec.x + 0.72 * vec.y + 0.5 * vec.z)
+      const rim = Math.max(0, 0.84 * vec.x + 0.45 * vec.y - 0.33 * vec.z)
+      screen[4 * i + 3] = 0.49 + 0.53 * key + 0.57 * rim + 0.08 * vec.y
+    }
+    const pixels = frame.data
+    pixels.fill(0)
+    depth.fill(-Infinity)
+    for (let j = 0; j < index.length; j += 3) {
+      const a = index[j] * 4,
+        b = index[j + 1] * 4,
+        c = index[j + 2] * 4
+      const x = screen[a],
+        y = screen[a + 1],
+        x1 = screen[b],
+        y1 = screen[b + 1],
+        x2 = screen[c],
+        y2 = screen[c + 1]
+      const det = (x1 - x) * (y2 - y) - (x2 - x) * (y1 - y)
+      if (Math.abs(det) < 1e-7) continue
+      const left = Math.max(0, Math.ceil(Math.min(x, x1, x2))),
+        right = Math.min(w - 1, Math.max(x, x1, x2))
+      const top = Math.max(0, Math.ceil(Math.min(y, y1, y2))),
+        bottom = Math.min(h - 1, Math.max(y, y1, y2))
+      for (let py = top; py <= bottom; py++)
+        for (let px = left; px <= right; px++) {
+          const u = ((px - x) * (y2 - y) - (py - y) * (x2 - x)) / det
+          const v = ((py - y) * (x1 - x) - (px - x) * (y1 - y)) / det
+          const t = 1 - u - v
+          if (u < 0 || v < 0 || t < 0) continue
+          const k = py * w + px,
+            z = t * screen[a + 2] + u * screen[b + 2] + v * screen[c + 2]
+          if (z <= depth[k]) continue
+          depth[k] = z
+          let light = t * screen[a + 3] + u * screen[b + 3] + v * screen[c + 3]
+          if (material.wireframe && Math.min(t, u, v) < 0.065) light *= 0.24
+          pixels[4 * k] = 255 * light * rgb.r
+          pixels[4 * k + 1] = 255 * light * rgb.g
+          pixels[4 * k + 2] = 255 * light * rgb.b
+          pixels[4 * k + 3] = 255
+        }
+    }
+    ctx.putImageData(frame, 0, 0)
+  }
+  return { domElement: canvas, setPixelRatio() {}, setSize, render }
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 view.append(renderer.domElement)
