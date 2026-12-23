@@ -2,6 +2,10 @@
 
 **Xưởng tạo hình tiếng Việt do Long Ngo phát triển** trên Google GNM. Mã nguồn được cấp phép Apache 2.0. Đây là dự án độc lập. Phần tài liệu Google gốc được giữ bên dưới.
 
+### GitHub Pages
+
+Trong [Settings → Pages](https://github.com/cryptofundsasia-code/3DHuman/settings/pages), chọn **Deploy from a branch** → **main** → **/docs** → **Save**. Khi quá trình triển khai hoàn tất, mở [3DHuman](https://cryptofundsasia-code.github.io/3DHuman/). Nếu đã chọn **/(root)**, trang gốc sẽ tự chuyển tới `./docs/`. Cấu hình **/docs** chỉ xuất bản nội dung trang web.
+
 ### Chạy bản web
 
 Từ thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1 --directory docs` và mở [trang tạo hình](http://127.0.0.1:8000/). Dùng trình duyệt hỗ trợ WebGL và kết nối Internet để tải Three.js, dữ liệu GNM từ Google và MediaPipe Tasks Vision. Trang có thể phục vụ tĩnh từ thư mục `docs`.
