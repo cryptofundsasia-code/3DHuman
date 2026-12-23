@@ -6,24 +6,53 @@
 
 Trong [Settings → Pages](https://github.com/cryptofundsasia-code/3DHuman/settings/pages), chọn **Deploy from a branch** → **main** → **/docs** → **Save**. Khi quá trình triển khai hoàn tất, mở [3DHuman](https://cryptofundsasia-code.github.io/3DHuman/). Nếu đã chọn **/(root)**, trang gốc sẽ tự chuyển tới `./docs/`. Cấu hình **/docs** chỉ xuất bản nội dung trang web.
 
-### Chạy bản web
+### Dựng tượng từ ảnh
 
-Từ thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1 --directory docs` và mở [trang tạo hình](http://127.0.0.1:8000/). Dùng trình duyệt hiện đại có kết nối Internet để tải Three.js, dữ liệu GNM từ Google và MediaPipe Tasks Vision. Trình xem tự chuyển sang Canvas nếu thiếu WebGL. Trang có thể phục vụ tĩnh từ thư mục `docs`.
+| Chế độ | Cách sử dụng | Phạm vi |
+| --- | --- | --- |
+| Web · MediaPipe | [Mở 3DHuman](https://cryptofundsasia-code.github.io/3DHuman/docs/) | Ước lượng mặt trên mẫu GNM và ghép màu, xử lý trong trình duyệt |
+| GNM Head Prediction v4 | Chạy máy chủ Python bên dưới | GLR Edge XXS và GMR ViT Large dự đoán danh tính, biểu cảm từ ảnh trước. Dựng đầu ở tư thế chuẩn |
+| TripoSR | Cài thêm trên máy và chọn TripoSR | Dựng cả chủ thể từ một ảnh, có thể bao gồm khối tóc, râu, áo và đế tượng. Không dùng các góc phụ hoặc thông số biểu cảm GNM |
 
-1. Chọn **Đầu** và tải một ảnh chân dung có sự đồng ý của người trong ảnh. Nhấn **Dựng từ ảnh**. Bản web xử lý tại máy, dùng khoảng cách giữa các mốc MediaPipe để biến dạng đầu GNM trung bình. Kết quả gần đúng, không khôi phục tóc, chi tiết phía sau hay số đo thực. Biểu cảm trong giao diện là các biến dạng hình học do ứng dụng bổ sung.
-2. Hoặc dùng **Toàn thân** để chỉnh các khớp và chiều dài xương trên GNM Body Preview. Chế độ này chưa ghép đầu từ ảnh vào cơ thể. Các thay đổi được đặt lại khi chuyển chế độ.
-3. Chọn **Xuất mô hình**, nhập chiều cao theo mm. OBJ giữ lưới chi tiết, có thể có biên hở. STL nhị phân dựng vỏ đặc từ hai mặt sâu nhất và gần nhất theo trục trước–sau, cắt ngang cổ ở chế độ Đầu. Kẽ tay, hõm và phần khuất có thể bị lấp. Màu vật liệu và góc camera chỉ dùng để xem. Kiểm tra lưới, kích thước, độ dày, chân đế và giá đỡ trong slicer trước khi in. Không dùng để đo giải phẫu.
+1. Tách riêng một chủ thể trong ảnh. Chọn ảnh chính diện rõ mắt và cằm. Nếu ảnh chứa hai bức tượng, hãy cắt riêng tượng cần dựng. Chỉ sử dụng ảnh có sự đồng ý.
+2. Với MediaPipe hoặc GNM, mở **Góc bổ sung** để tải tối đa ba ảnh trái, phải và sau. Hướng trái/phải theo phía mũi chỉ trong ảnh. Giữ nguyên tư thế, tỉ lệ, ánh sáng, khoảng cách máy và nền đơn giản. Bấm **Dựng từ ảnh** sau khi thay đổi đầu vào.
+3. Mặt nạ AI của MediaPipe tách tóc và áo. Ứng dụng ước lượng độ nổi từ mặt nạ, độ sáng và đường viền. Râu được suy ra từ tương phản vùng cằm, có thể nhầm với bóng. Mỗi ảnh phụ hiệu chỉnh chiều rộng hoặc chiều sâu và màu lưới theo đường viền đầu. Đây là phép ghép gần đúng, chưa hiệu chuẩn camera hay tái tạo chi tiết từng sợi tóc. Ảnh sau có thể khó tách nếu đầu trọc. Khi gặp lỗi, thử nền đơn giản hoặc gỡ góc đó.
+4. Tắt **Màu từ ảnh** để xem khối thực trước khi in. Thanh chỉnh hình ở 0% nghĩa là chưa chỉnh thêm trên kết quả. Dùng **Độ nổi** để tăng giảm phần chi tiết ước lượng. Các phần bị khuất vẫn là phỏng đoán. Các tệp màu có thể nhận diện người trong ảnh.
+5. **Toàn thân** điều khiển GNM Body Preview riêng. Đầu từ ảnh chưa được ghép vào cơ thể. Chuyển chế độ đặt lại các thanh chỉnh.
 
-### GNM Head Prediction bằng Python
+Để tự chạy giao diện tĩnh, dùng `python -m http.server 8000 --bind 127.0.0.1 --directory docs` rồi mở [localhost](http://127.0.0.1:8000/). Trình duyệt tải dữ liệu GNM, Three.js, WebAssembly, [Face Landmarker và Image Segmenter](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter) qua mạng. Nếu thiếu WebGL, Canvas dùng màu đỉnh. Một số trình duyệt hạn chế đồ họa có thể không chạy được bộ nhận diện.
 
-Từ thư mục gốc, trong môi trường Python 3.12 sạch, chạy
+### Máy chủ AI cục bộ
+
+GitHub Pages chỉ phục vụ bản web tĩnh. Trong môi trường Python 3.12 sạch, từ thư mục gốc của repo, chạy
 
 ```sh
 python -m pip install -e ".[predict]"
 python studio_server.py
 ```
 
-Mở [studio trên máy](http://127.0.0.1:8765/), chọn ảnh, chọn **GNM Head Prediction · Python** rồi dựng. Lần đầu cần tải trọng số GNM Head v4, GLR Edge XXS và GMR ViT Large, tổng cộng khoảng 2 GB. Hãy chờ trong khi tải và chạy suy luận. Chỉ dịch vụ cục bộ ở cổng 8765 nhận JPEG thu nhỏ trong bộ nhớ. Dịch vụ không lưu ảnh. Tham số danh tính và biểu cảm được giữ ở tư thế chuẩn để dễ điêu khắc. GitHub Pages chỉ chạy chế độ khớp mốc.
+Mở [studio cục bộ](http://127.0.0.1:8765/). GNM v4 được chọn mặc định khi có máy chủ. Lần đầu tải khoảng 2 GB trọng số. Chỉ ảnh chính đã thu nhỏ được gửi đến máy chủ trên cùng máy. GNM xử lý trong bộ nhớ, ảnh phụ vẫn trong trình duyệt. Nếu không khớp được mốc thì GNM có thể trả về lưới không màu.
+
+**Tùy chọn TripoSR**. Cài [TripoSR theo hướng dẫn của tác giả](https://github.com/VAST-AI-Research/TripoSR#setup) trong môi trường riêng với PyTorch và các phụ thuộc của dự án. Chạy thử `run.py` trước. Trong cửa sổ PowerShell của môi trường GNM, đặt hai đường dẫn theo máy bạn rồi khởi động lại studio.
+
+```powershell
+$env:TRIPOSR_DIR = 'D:\AI\TripoSR'
+$env:TRIPOSR_PYTHON = 'D:\AI\TripoSR\.venv\Scripts\python.exe'
+python studio_server.py
+```
+
+Trên Linux hoặc macOS, dùng `export TRIPOSR_DIR=/path/to/TripoSR` và `export TRIPOSR_PYTHON=/path/to/venv/bin/python`. Chỉ đặt thư mục chứa bản mã tin cậy. Chế độ này gọi `run.py` với độ phân giải 256 trong thư mục tạm, xóa ảnh và OBJ trung gian khi tác vụ kết thúc bình thường. Mỗi lần chạy nạp lại mô hình, có thể mất vài phút và cần nhiều bộ nhớ. Thời gian chờ tối đa 30 phút. Dùng thanh xoay trục nếu tượng nằm ngang. TripoSR là thành phần bên ngoài, không kèm trọng số trong repo.
+
+### Xuất tệp
+
+| Tệp | Đơn vị | Hình học và màu sắc |
+| --- | --- | --- |
+| STL nhị phân, 3MF | mm, Z lên | Vỏ đặc không màu, tự vá khi xuất, có thể chọn cắt ngang cổ với đầu GNM |
+| OBJ | mm, Z lên | Lưới chi tiết, màu RGB theo đỉnh nếu phần mềm đọc hỗ trợ |
+| PLY | mm, Z lên | Lưới chi tiết kèm RGB theo đỉnh |
+| GLB | m, Y lên | Lưới chi tiết kèm màu đỉnh. Đầu khớp ảnh có thêm UV và ảnh PNG nhúng khi bật màu |
+
+STL và 3MF dùng hai mặt bao trước và sau, nối biên, bỏ mảnh rời và kiểm tra từng cạnh có đúng hai tam giác ngược chiều. Phép này có thể lấp hốc khuất hoặc kẽ ngón tay. Các định dạng chi tiết có thể chứa mặt hở, mắt, răng và lưỡi tách rời. Kiểm tra tỉ lệ, chân đế, độ dày và giá đỡ trong phần mềm cắt lớp trước khi in. Không dùng làm số đo giải phẫu.
 
 ### Nguồn và giấy phép
 

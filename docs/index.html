@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>3DHuman · Xưởng tạo hình 3D</title>
-    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="studio.css?v=3" />
   </head>
   <body>
     <header>
@@ -35,7 +35,7 @@
           ><button id="body" data-i="body">Toàn thân</button>
         </div>
         <section id="photo">
-          <h2 data-i="image">Ảnh chân dung</h2>
+          <h2 data-i="image">Ảnh chính diện</h2>
           <input
             hidden
             type="file"
@@ -54,18 +54,36 @@
             ><button id="clear" title="Xóa ảnh" data-i="close"></button>
           </div>
           <select hidden id="engine" aria-label="Cách dựng hình">
-            <option value="local">Khớp mốc trên thiết bị</option>
-            <option value="gnm">GNM Head Prediction · Python</option>
+            <option value="local">MediaPipe · Trên thiết bị</option>
+            <option value="gnm">GNM Head Prediction v4</option>
           </select>
+          <details id="angles">
+            <summary>Góc bổ sung <span id="tally">0 / 3</span></summary>
+            <div id="cameras"></div>
+            <small
+              >Chụp cùng một người, cùng tỉ lệ. Trái và phải tính theo hướng mũi
+              trên ảnh. Giữ trọn đỉnh đầu và vai trong khung.</small
+            >
+          </details>
+          <label id="detailLine"
+            ><input type="checkbox" checked id="detailsAI" /> Tách tóc và trang
+            phục bằng AI</label
+          >
           <button id="build" class="primary" data-i="spark" disabled>
             Dựng từ ảnh
           </button>
+          <p role="status" id="status"></p>
           <p id="privacy" data-i="lock">Ảnh được xử lý trên thiết bị</p>
           <div class="hint">
+            <a
+              href="https://github.com/cryptofundsasia-code/3DHuman#máy-chủ-ai-cục-bộ"
+              style="display: block; color: var(--mint); margin-bottom: 13px"
+              >Cài GNM v4 và TripoSR ↗</a
+            >
             <strong data-i="bulb">Để có kết quả tốt</strong>
             <p>
-              Chọn ảnh chính diện của một người, đủ sáng, thấy rõ trán và cằm.
-              Chỉ dùng ảnh bạn có quyền sử dụng.
+              Chọn ảnh một người hoặc một tượng. Cắt riêng chủ thể nếu có nhiều
+              khuôn mặt. Chỉ dùng ảnh bạn có quyền sử dụng.
             </p>
           </div>
         </section>
@@ -76,7 +94,6 @@
             trên cơ thể mẫu. Ảnh chân dung chỉ dùng ở chế độ Đầu.
           </p>
         </section>
-        <p role="status" id="status"></p>
       </aside>
       <article id="stage">
         <div class="floor"></div>
@@ -108,6 +125,7 @@
         <div id="params"></div>
         <section>
           <h3>Vật liệu xem trước</h3>
+          <button hidden id="texture" aria-pressed="false">Màu từ ảnh</button>
           <div id="colors"></div>
         </section>
       </aside>
@@ -116,10 +134,7 @@
       <span>Phát triển bởi <b>Long Ngo</b></span
       ><a href="https://github.com/cryptofundsasia-code/3DHuman">Mã nguồn</a
       ><a href="https://github.com/google/GNM">Google GNM</a
-      ><a
-        href="./LICENSE.txt"
-        >Apache 2.0</a
-      >
+      ><a href="./LICENSE.txt">Apache 2.0</a>
     </footer>
     <dialog id="dialog">
       <button class="close" data-i="close" title="Đóng"></button>
@@ -128,18 +143,22 @@
         <p>
           1. Chọn ảnh chân dung và nhấn <b>Dựng từ ảnh</b>. Bản web dùng
           MediaPipe để ước lượng tỉ lệ mặt, mắt, mũi và miệng trên đầu mẫu GNM.
-          Phần sau đầu là ước lượng. Ảnh đơn không cung cấp số đo thực.
+          Tùy chọn đa góc dùng đường viền và màu ảnh để hiệu chỉnh hình dạng.
+          Ảnh phụ cần cùng hướng đứng, đủ sáng và nền đơn giản. Phần bị khuất là
+          ước lượng. Ảnh đơn không cung cấp số đo thực.
         </p>
         <p>
           2. Kéo để xoay, chụm hai ngón tay để thu phóng. Thay đổi biểu cảm và
-          hình dáng hoặc chuyển sang cơ thể mẫu. Màu chỉ áp dụng khi xem.
+          hình dáng hoặc chuyển sang cơ thể mẫu. Bật Màu từ ảnh để giữ màu khi
+          xuất GLB, PLY hoặc OBJ.
         </p>
         <p>
-          3. Chọn STL để in hoặc OBJ để điêu khắc. Kiểm tra kích thước, độ dày
-          và giá đỡ trong phần mềm cắt lớp.
+          3. Chọn STL hoặc 3MF để tự vá lưới khi in. Dùng OBJ để điêu khắc. Kiểm
+          tra kích thước, độ dày và giá đỡ trong phần mềm cắt lớp.
         </p>
-        <a href="https://github.com/cryptofundsasia-code/3DHuman#3dhuman"
-          >Cài đặt GNM Head Prediction bằng Python ↗</a
+        <a
+          href="https://github.com/cryptofundsasia-code/3DHuman#máy-chủ-ai-cục-bộ"
+          >Cài GNM v4 và TripoSR trên máy ↗</a
         >
       </div>
       <form hidden id="output">
@@ -147,6 +166,9 @@
         <label
           >Định dạng<select id="format">
             <option value="stl">STL · In 3D</option>
+            <option value="3mf">3MF · In 3D theo mm</option>
+            <option value="glb">GLB · Mô hình màu</option>
+            <option value="ply">PLY · Lưới màu</option>
             <option value="obj">OBJ · Điêu khắc</option>
           </select></label
         ><label
@@ -159,6 +181,9 @@
             max="3000"
             step="0.1"
         /></label>
+        <label id="trimLine"
+          ><input type="checkbox" id="trim" /> Cắt ngang cổ, bỏ phần vai</label
+        >
         <p id="note"></p>
         <button class="primary" id="save" data-i="download">Tải xuống</button>
       </form>
@@ -169,6 +194,8 @@
       integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"
     ></script>
     <script src="body/assets/sec4_widget.js"></script>
-    <script src="studio.js?v=2"></script>
+    <script src="portrait.js?v=3"></script>
+    <script src="formats.js?v=3"></script>
+    <script src="studio.js?v=3"></script>
   </body>
 </html>

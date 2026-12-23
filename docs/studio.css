@@ -625,3 +625,89 @@ dialog a {
     bottom: 7px;
   }
 }
+#angles {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+}
+#angles summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#tally {
+  float: right;
+  color: var(--mint);
+}
+#cameras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 11px;
+}
+#cameras div {
+  position: relative;
+}
+#cameras button {
+  width: 100%;
+  padding: 6px 0;
+  flex-direction: column;
+  background: #282e32;
+  font-size: 12px;
+  gap: 5px;
+}
+#cameras img,
+#cameras b {
+  height: 55px;
+  width: 100%;
+  object-fit: contain;
+}
+#cameras b {
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--mint);
+}
+#cameras .remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 23px;
+  padding: 2px;
+  color: white;
+  background: #171b1ed9;
+}
+#angles small,
+#status {
+  line-height: 1.5;
+}
+#detailLine,
+#trimLine {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  accent-color: var(--mint);
+  width: 16px;
+  height: 16px;
+}
+#texture {
+  width: 100%;
+  margin: 0 0 14px;
+  border-color: #547568;
+}
+#status:empty {
+  display: none;
+}
+#origin {
+  max-width: 190px;
+  white-space: normal;
+}
+@media (max-width: 550px) {
+  #origin {
+    max-width: 145px;
+  }
+}
