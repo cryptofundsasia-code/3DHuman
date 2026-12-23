@@ -1,3 +1,34 @@
+# 3DHuman
+
+**Xưởng tạo hình tiếng Việt do Long Ngo phát triển** trên Google GNM. Mã nguồn được cấp phép Apache 2.0. Đây là dự án độc lập. Phần tài liệu Google gốc được giữ bên dưới.
+
+### Chạy bản web
+
+Từ thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1 --directory docs` và mở [trang tạo hình](http://127.0.0.1:8000/). Dùng trình duyệt hỗ trợ WebGL và kết nối Internet để tải Three.js, dữ liệu GNM từ Google và MediaPipe Tasks Vision. Trang có thể phục vụ tĩnh từ thư mục `docs`.
+
+1. Chọn **Đầu** và tải một ảnh chân dung có sự đồng ý của người trong ảnh. Nhấn **Dựng từ ảnh**. Bản web xử lý tại máy, dùng khoảng cách giữa các mốc MediaPipe để biến dạng đầu GNM trung bình. Kết quả gần đúng, không khôi phục tóc, chi tiết phía sau hay số đo thực. Biểu cảm trong giao diện là các biến dạng hình học do ứng dụng bổ sung.
+2. Hoặc dùng **Toàn thân** để chỉnh các khớp và chiều dài xương trên GNM Body Preview. Chế độ này chưa ghép đầu từ ảnh vào cơ thể. Các thay đổi được đặt lại khi chuyển chế độ.
+3. Chọn **Xuất mô hình**, nhập chiều cao theo mm. OBJ giữ lưới chi tiết, có thể có biên hở. STL nhị phân dựng vỏ đặc từ hai mặt sâu nhất và gần nhất theo trục trước–sau, cắt ngang cổ ở chế độ Đầu. Kẽ tay, hõm và phần khuất có thể bị lấp. Màu vật liệu và góc camera chỉ dùng để xem. Kiểm tra lưới, kích thước, độ dày, chân đế và giá đỡ trong slicer trước khi in. Không dùng để đo giải phẫu.
+
+### GNM Head Prediction bằng Python
+
+Từ thư mục gốc, trong môi trường Python 3.12 sạch, chạy
+
+```sh
+python -m pip install -e ".[predict]"
+python studio_server.py
+```
+
+Mở [studio trên máy](http://127.0.0.1:8765/), chọn ảnh, chọn **GNM Head Prediction · Python** rồi dựng. Lần đầu cần tải trọng số GNM Head v4, GLR Edge XXS và GMR ViT Large, tổng cộng khoảng 2 GB. Hãy chờ trong khi tải và chạy suy luận. Chỉ dịch vụ cục bộ ở cổng 8765 nhận JPEG thu nhỏ trong bộ nhớ. Dịch vụ không lưu ảnh. Tham số danh tính và biểu cảm được giữ ở tư thế chuẩn để dễ điêu khắc. GitHub Pages chỉ chạy chế độ khớp mốc.
+
+### Nguồn và giấy phép
+
+- [Google GNM](https://github.com/google/GNM) và dữ liệu trình diễn GNM Head, GNM Body của Google, [Apache License 2.0](LICENSE). Giữ bản quyền, thông báo và giấy phép khi phân phối. Bản sửa đổi thay trang chủ bằng studio, giữ trang gốc tại `docs/gnm.html` và bổ sung dịch vụ suy luận dựa trên ví dụ Google. Các trang demo cũ cần bộ media riêng của dự án gốc.
+- [MediaPipe](https://github.com/google-ai-edge/mediapipe) và [Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker), [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) được tải qua mạng.
+- Giấy phép phần mềm không cấp quyền sử dụng chân dung của người khác.
+
+---
+
 <h1 align="center">GNM: Generative aNthropometric Model and Ecosystem</h1>
 
 <h3 align="center">

@@ -1,3 +1,4 @@
+# Modified by Long Ngo for 3DHuman. The studio runs independently of upstream release media.
 # Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,6 +58,7 @@ jobs:
           touch _site/.nojekyll
 
       - name: Download and extract media tarball from GitHub Release
+        if: github.repository == 'google/GNM'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}

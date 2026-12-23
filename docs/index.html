@@ -1,452 +1,174 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GNM — The blueprint of digital humans</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E"
-  />
-  <meta
-    name="description"
-    content="Welcome to the GNM Ecosystem: a state-of-the-art family of parametric 3D statistical human models and its associated perception stack, released under the Apache 2.0 license."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./styles.css?v=4" />
-</head>
-<body id="top">
-  <main>
-    <!-- Full-Screen Editorial Hero -->
-    <section class="landing-hero" aria-labelledby="hero-title">
-      <div class="hero-bg-layer">
-        <!-- Refined sculptural fallback artwork when hero-splash.png is not yet present -->
+<!doctype html>
+<html lang="vi">
+  <!-- Copyright 2026 Long Ngo. Apache-2.0. Replaces the GNM project landing page. --><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>3DHuman · Xưởng tạo hình 3D</title>
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
         <svg
-          class="hero-fallback-art"
-          viewBox="0 0 820 900"
+          viewBox="0 0 40 44"
+          width="36"
           fill="none"
-          preserveAspectRatio="xMinYMid slice"
-          aria-hidden="true"
+          stroke="currentColor"
+          stroke-width="2"
         >
-          <defs>
-            <radialGradient id="gnmGlowA" cx="25%" cy="46%" r="60%">
-              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22" />
-              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.09" />
-              <stop offset="100%" stop-color="#f8fafc" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="gnmMeshStroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1a56db" stop-opacity="0.34" />
-              <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.02" />
-            </linearGradient>
-          </defs>
-          <rect width="820" height="900" fill="url(#gnmGlowA)" />
-          <g stroke="url(#gnmMeshStroke)" stroke-width="1.25">
-            <ellipse cx="40" cy="440" rx="220" ry="330" />
-            <ellipse cx="40" cy="440" rx="285" ry="400" />
-            <ellipse cx="40" cy="440" rx="355" ry="470" />
-            <ellipse cx="40" cy="440" rx="430" ry="545" />
-            <path d="M-40 160 C180 180 340 290 380 440 C340 600 180 715 -40 740" />
-            <path d="M-40 245 C140 265 260 345 292 440 C260 545 140 625 -40 650" />
-            <path d="M-40 335 C100 350 185 390 212 440 C185 495 100 540 -40 555" />
-            <path d="M0 70 C190 230 220 650 0 830" />
-            <path d="M90 60 C275 235 305 645 95 845" />
-            <path d="M185 90 C360 250 385 630 190 815" />
-            <line x1="-20" y1="440" x2="540" y2="440" stroke-dasharray="4 6" />
-          </g>
-        </svg>
-
-        <img
-          class="hero-splash-img"
-          src="./assets/hero-splash.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <div class="hero-scrim" aria-hidden="true"></div>
+          <path
+            d="M20 2 37 12V32L20 42 3 32V12Z M3 12 20 22 37 12 M20 22V42 M11 17 28 7 M11 17V27L20 32 29 27V17L11 7"
+          /></svg
+        >3DHuman
       </div>
-
-      <div class="hero-inner">
-        <div class="hero-spacer" aria-hidden="true"></div>
-        <div class="hero-content">
-          <h1 class="hero-headline" id="hero-title">
-            <span class="hero-wordmark">GNM</span>
-            <span class="hero-tagline">The blueprint of digital humans</span>
-          </h1>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#human-models">
-              <span>Models</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </a>
-            <a class="btn btn-accent-alt" href="#perception-stack">
-              <span>Perception Stack</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </a>
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/google/GNM"
-              target="_blank"
-              rel="noopener noreferrer"
+      <span class="subtitle">Xưởng tạo hình 3D</span
+      ><button id="help" data-i="help">Hướng dẫn</button
+      ><button class="primary" id="export" data-i="download" disabled>
+        Xuất mô hình
+      </button>
+    </header>
+    <main>
+      <aside id="source">
+        <h2 data-i="layers">Mô hình</h2>
+        <div class="modes">
+          <button id="head" class="active" data-i="head">Đầu</button
+          ><button id="body" data-i="body">Toàn thân</button>
+        </div>
+        <section id="photo">
+          <h2 data-i="image">Ảnh chân dung</h2>
+          <input
+            hidden
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            id="file"
+          />
+          <button id="drop">
+            <img hidden id="preview" alt="Ảnh đã chọn" /><span id="empty"
+              ><b data-i="upload"></b><strong>Kéo thả ảnh vào đây</strong>hoặc
+              <em>chọn ảnh từ máy</em
+              ><small>JPG, PNG, WebP · Tối đa 15 MB</small></span
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
+          </button>
+          <div id="fileline" hidden>
+            <span id="filename"></span
+            ><button id="clear" title="Xóa ảnh" data-i="close"></button>
           </div>
-        </div>
-      </div>
-
-      <a class="hero-scroll-cue" href="#overview" aria-label="Scroll to GNM overview">
-        <span>Scroll to explore</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </a>
-    </section>
-
-    <!-- Centered Editorial Introduction -->
-    <section class="intro-section" id="overview" aria-label="GNM Ecosystem overview">
-      <div class="intro-inner">
-        <p class="intro-lead">Welcome to the GNM Ecosystem</p>
-        <p class="intro-body">
-          GNM strives to be <strong>the most accurate and complete 3D parametric human model</strong>.
-          The ecosystem introduces a state-of-the-art family of parametric statistical human models
-          and an associated perception stack.
-        </p>
-        <p class="intro-body">
-          Serving as the blueprint for digital humans, GNM is pronounced as
-          <span class="phonetic">/&#712;d&#658;i&#720;.no&#650;m/</span> in reference to the human genome.
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 1: Human Models -->
-    <section class="landing-section" id="human-models" aria-labelledby="human-models-heading">
-      <div class="section-container">
-        <div class="section-header section-header--wide">
-          <h2 class="section-title" id="human-models-heading">Human Models</h2>
-          <p class="section-subtitle">
-            Anatomically grounded 3D parametric statistical models of the human head and body
-            engineered for fine-grained, disentangled control over human identity, expression, and
-            articulation. The GNM Head and Body share the same API and the facial expression space,
-            while modelling the identity independently. The GNM Body is released as preview, stay
-            tuned for a unified holistic human model.
-          </p>
-        </div>
-
-        <div class="card-grid card-grid--2">
-          <!-- Card: GNM Head -->
-          <a class="model-card" href="./head/index.html" id="card-gnm-head">
-            <div class="model-card-media model-card-media--dark">
-              <div class="card-media-fallback" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <ellipse cx="60" cy="56" rx="28" ry="36" />
-                  <ellipse cx="60" cy="56" rx="18" ry="36" />
-                  <path d="M33 48 Q60 40 87 48" />
-                  <path d="M34 62 Q60 69 86 62" />
-                  <circle cx="49" cy="50" r="3.5" />
-                  <circle cx="71" cy="50" r="3.5" />
-                </svg>
-              </div>
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="./assets/media/cards/gnm-head-poster.png"
-                data-fallback
-                aria-label="GNM Head 3D model animation"
-              >
-                <source src="./assets/media/cards/gnm-head-loop.mp4" type="video/mp4" />
-              </video>
-              <span class="card-status-badge card-status-badge--live">Available</span>
-            </div>
-            <div class="model-card-body">
-              <div class="model-card-title-row">
-                <h3 class="model-card-title">GNM Head</h3>
-                <span class="model-card-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </span>
-              </div>
-              <p class="model-card-desc">
-                Parametric 3D statistical model of the human head with disentangled identity,
-                expression, and pose control&mdash;including articulated eyes, teeth, and tongue.
-              </p>
-            </div>
-          </a>
-
-          <!-- Card: GNM Body (preview) -->
-          <a class="model-card" href="./body/index.html" id="card-gnm-body">
-            <div class="model-card-media">
-              <div class="card-media-fallback" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle cx="60" cy="24" r="10" />
-                  <path d="M40 42 Q60 36 80 42 L74 74 L60 78 L46 74 Z" />
-                  <path d="M40 42 L26 70" />
-                  <path d="M80 42 L94 70" />
-                  <path d="M51 76 L46 106" />
-                  <path d="M69 76 L74 106" />
-                </svg>
-              </div>
-              <img
-                src="./assets/media/cards/gnm-body.png"
-                alt="GNM Body parametric 3D full-body human model preview"
-                loading="lazy"
-                data-fallback
-              />
-              <span class="card-status-badge card-status-badge--live">Preview Available</span>
-            </div>
-            <div class="model-card-body">
-              <div class="model-card-title-row">
-                <h3 class="model-card-title">GNM Body (preview)</h3>
-                <span class="model-card-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </span>
-              </div>
-              <p class="model-card-desc">
-                Unified parametric 3D full-body human model combining expressive facial geometry,
-                articulated hands, and natural body shape and pose.
-              </p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Perception Stack -->
-    <section class="landing-section landing-section--alt" id="perception-stack" aria-labelledby="perception-stack-heading">
-      <div class="section-container">
-        <div class="section-header">
-          <h2 class="section-title" id="perception-stack-heading">Perception Stack</h2>
-          <p class="section-subtitle">
-            Companion computer vision and machine learning modules designed to reconstruct, localize,
-            and predict GNM parameters directly from real-world imagery and video.
-          </p>
-        </div>
-
-        <div class="card-grid card-grid--1">
-          <!-- Card: GNM Head Prediction -->
-          <a class="model-card" href="./prediction/index.html" id="card-gnm-prediction">
-            <div class="model-card-media">
-              <div class="card-media-fallback" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle cx="28" cy="40" r="6" />
-                  <circle cx="28" cy="60" r="6" />
-                  <circle cx="28" cy="80" r="6" />
-                  <circle cx="60" cy="48" r="6" />
-                  <circle cx="60" cy="72" r="6" />
-                  <circle cx="92" cy="60" r="7" />
-                  <path d="M34 40 L54 48 M34 60 L54 48 M34 60 L54 72 M34 80 L54 72 M66 48 L85 60 M66 72 L85 60" />
-                </svg>
-              </div>
-              <img
-                src="./assets/media/cards/gnm-prediction.png"
-                alt="GNM Head Prediction neural parameter estimation preview"
-                loading="lazy"
-                data-fallback
-              />
-              <span class="card-status-badge card-status-badge--live">Available</span>
-            </div>
-            <div class="model-card-body">
-              <div class="model-card-title-row">
-                <h3 class="model-card-title">GNM Head Prediction</h3>
-                <span class="model-card-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </span>
-              </div>
-              <p class="model-card-desc">
-                End-to-end inference and temporal fitting suite turning unconstrained images and
-                monocular video into expressive 3D GNM meshes and OpenXR blendshapes.
-              </p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Get Started -->
-    <section class="landing-section" id="get-started" aria-labelledby="get-started-heading">
-      <div class="section-container">
-        <div class="get-started-card">
-          <div>
-            <h2 class="get-started-title" id="get-started-heading">Get Started with GNM</h2>
-            <p class="get-started-text">
-              GNM code and model assets are developed in the open on GitHub and released under the
-              permissive <strong>Apache 2.0</strong> license — free for both non-commercial research
-              and commercial applications.
+          <select hidden id="engine" aria-label="Cách dựng hình">
+            <option value="local">Khớp mốc trên thiết bị</option>
+            <option value="gnm">GNM Head Prediction · Python</option>
+          </select>
+          <button id="build" class="primary" data-i="spark" disabled>
+            Dựng từ ảnh
+          </button>
+          <p id="privacy" data-i="lock">Ảnh được xử lý trên thiết bị</p>
+          <div class="hint">
+            <strong data-i="bulb">Để có kết quả tốt</strong>
+            <p>
+              Chọn ảnh chính diện của một người, đủ sáng, thấy rõ trán và cằm.
+              Chỉ dùng ảnh bạn có quyền sử dụng.
             </p>
-            <div class="get-started-actions">
-              <a
-                class="btn btn-primary"
-                href="https://github.com/google/GNM"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-                </svg>
-                <span>Explore on GitHub</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://arxiv.org/abs/2607.23687"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>GNM Head Technical Report</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
           </div>
-
-          <div class="quickstart-box" aria-label="Quick-start installation commands">
-            <div class="quickstart-head">
-              <div class="quickstart-tabs" role="tablist" aria-label="Select install scope">
-                <button type="button" class="qs-tab is-active" role="tab" aria-selected="true" data-qs-cat="full">Full Ecosystem</button>
-                <button type="button" class="qs-tab" role="tab" aria-selected="false" data-qs-cat="models">Human Models</button>
-                <button type="button" class="qs-tab" role="tab" aria-selected="false" data-qs-cat="prediction">Prediction</button>
-              </div>
-              <button type="button" class="qs-copy-btn" id="qs-copy-btn" aria-label="Copy install commands">
-                Copy
-              </button>
-            </div>
-            <div class="quickstart-subhead" id="quickstart-subhead" hidden>
-              <span class="qs-sublabel">Backend</span>
-              <div class="quickstart-subtabs" id="quickstart-subtabs" role="tablist" aria-label="Select framework backend"></div>
-            </div>
-            <pre class="quickstart-code"><code id="quickstart-code"><span class="cmd-comment"># Clone the repository</span>
-<span class="cmd-prompt">$ </span>git clone https://github.com/google/gnm.git
-<span class="cmd-prompt">$ </span>cd gnm
-
-<span class="cmd-comment"># Install the full GNM Ecosystem</span>
-<span class="cmd-prompt">$ </span>pip install -e ".[all]"</code></pre>
-            <div class="quickstart-foot">
-              <span>Tested with <code>Python 3.13</code></span>
-              <span>Apache 2.0 License</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Research Publications (white alternating section) -->
-    <section class="landing-section landing-section--alt research-section" id="research" aria-labelledby="research-heading">
-      <div class="section-container">
-        <div class="research-spotlight">
-          <div class="research-spotlight-head">
-            <div class="research-spotlight-copy">
-              <h2 class="research-spotlight-title" id="research-heading">
-                Explore our research work on Digital Humans
-              </h2>
-              <p class="research-spotlight-sub">
-                Publications across 3D human modeling, photorealistic neural avatars, relighting, garments, and spatial perception.
-              </p>
-            </div>
-            <a
-              class="research-spotlight-cta"
-              href="https://syntec-research.github.io/publications/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>View Publications</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="research-filmstrip" aria-hidden="true">
-            <div class="research-filmstrip-track">
-              <div class="research-filmstrip-group">
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_01.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_02.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_03.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_04.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_05.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_06.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_07.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_08.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_09.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_10.webp" alt="" decoding="async" /></div>
-              </div>
-              <div class="research-filmstrip-group">
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_01.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_02.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_03.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_04.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_05.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_06.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_07.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_08.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_09.webp" alt="" decoding="async" /></div>
-                <div class="research-filmstrip-frame"><img src="./assets/media/research/pub_10.webp" alt="" decoding="async" /></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Data Provenance and Privacy Disclaimer -->
-    <aside class="disclaimer-section" aria-labelledby="disclaimer-heading">
-      <div class="disclaimer-inner">
-        <h2 class="disclaimer-title" id="disclaimer-heading">Data Provenance and Privacy</h2>
-        <div class="disclaimer-grid">
-          <p class="disclaimer-text">
-            <strong>Consented and Synthetic Data Only:</strong> All GNM digital human models and
-            all the perception stack models use only consented or synthetic data. The pipelines that
-            generate landmarks and process data follow the same rule. No non-consented data was used.
+        </section>
+        <section hidden id="bodyInfo">
+          <h2>GNM Body</h2>
+          <p>
+            Bản xem trước của Google. Điều chỉnh tư thế, bàn tay và tỉ lệ xương
+            trên cơ thể mẫu. Ảnh chân dung chỉ dùng ở chế độ Đầu.
           </p>
-          <p class="disclaimer-text">
-            <strong>Non-Identifying Representation:</strong> GNM Head and GNM Body represent general
-            3D geometry and facial expression with parametric values. Predicted parameters are not
-            uniquely identifying. They are intended for 3D reconstruction, fitting, and animation,
-            not for identifying individuals.
-          </p>
+        </section>
+        <p role="status" id="status"></p>
+      </aside>
+      <article id="stage">
+        <div class="floor"></div>
+        <div id="viewport"></div>
+        <div id="meta">
+          <strong id="title">GNM Head</strong
+          ><small id="origin">Mô hình mẫu</small>
         </div>
+        <div id="tools">
+          <button id="wire" title="Lưới tam giác" data-i="mesh"></button
+          ><button id="spin" title="Tự xoay" data-i="rotate"></button
+          ><button id="fit" title="Đặt lại góc nhìn" data-i="fit"></button
+          ><button id="full" title="Mở rộng" data-i="full"></button>
+        </div>
+        <div id="loading">Đang tải mô hình…</div>
+        <div id="controls">
+          <button id="minus" title="Thu nhỏ" data-i="minus"></button
+          ><span id="zoom">100%</span
+          ><button id="plus" title="Phóng to" data-i="plus"></button>
+        </div>
+        <div id="guide" data-i="mouse">Kéo để xoay · Cuộn để thu phóng</div>
+      </article>
+      <aside id="settings">
+        <h2 data-i="tune">
+          Tùy chỉnh<button id="reset" title="Đặt lại thông số" data-i="undo">
+            Đặt lại
+          </button>
+        </h2>
+        <div id="params"></div>
+        <section>
+          <h3>Vật liệu xem trước</h3>
+          <div id="colors"></div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <span>Phát triển bởi <b>Long Ngo</b></span
+      ><a href="https://github.com/cryptofundsasia-code/3DHuman">Mã nguồn</a
+      ><a href="https://github.com/google/GNM">Google GNM</a
+      ><a
+        href="https://github.com/cryptofundsasia-code/3DHuman/blob/main/LICENSE"
+        >Apache 2.0</a
+      >
+    </footer>
+    <dialog id="dialog">
+      <button class="close" data-i="close" title="Đóng"></button>
+      <div id="instructions">
+        <h2>Hướng dẫn tạo hình</h2>
+        <p>
+          1. Chọn ảnh chân dung và nhấn <b>Dựng từ ảnh</b>. Bản web dùng
+          MediaPipe để ước lượng tỉ lệ mặt, mắt, mũi và miệng trên đầu mẫu GNM.
+          Phần sau đầu là ước lượng. Ảnh đơn không cung cấp số đo thực.
+        </p>
+        <p>
+          2. Kéo để xoay, chụm hai ngón tay để thu phóng. Thay đổi biểu cảm và
+          hình dáng hoặc chuyển sang cơ thể mẫu. Màu chỉ áp dụng khi xem.
+        </p>
+        <p>
+          3. Chọn STL để in hoặc OBJ để điêu khắc. Kiểm tra kích thước, độ dày
+          và giá đỡ trong phần mềm cắt lớp.
+        </p>
+        <a href="https://github.com/cryptofundsasia-code/3DHuman#3dhuman"
+          >Cài đặt GNM Head Prediction bằng Python ↗</a
+        >
       </div>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div class="footer-brand">
-        <span class="nav-brand-dot" aria-hidden="true"></span>
-        <span>GNM Ecosystem &middot; Generative aNthropometric Model</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>Apache 2.0</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="./script.js?v=4"></script>
-</body>
+      <form hidden id="output">
+        <h2>Xuất mô hình</h2>
+        <label
+          >Định dạng<select id="format">
+            <option value="stl">STL · In 3D</option>
+            <option value="obj">OBJ · Điêu khắc</option>
+          </select></label
+        ><label
+          >Chiều cao (mm)<input
+            required
+            id="height"
+            value="120"
+            type="number"
+            min="10"
+            max="3000"
+            step="0.1"
+        /></label>
+        <p id="note"></p>
+        <button class="primary" id="save" data-i="download">Tải xuống</button>
+      </form>
+    </dialog>
+    <script
+      src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+      crossorigin="anonymous"
+      integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"
+    ></script>
+    <script src="body/assets/sec4_widget.js"></script>
+    <script src="studio.js"></script>
+  </body>
 </html>
